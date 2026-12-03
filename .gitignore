@@ -1,0 +1,27 @@
+# VM images and generated cloud-init files
+*.qcow2
+*.iso
+*.img
+lab/.generated/
+
+# Secrets: never commit these
+.vault_pass*
+*.pem
+*.key
+*.kubeconfig
+kubeconfig
+.env
+*.tfvars
+!*.example.tfvars
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Ansible
+*.retry
+
+# Editors
+.idea/
+.vscode/
