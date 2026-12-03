@@ -1,61 +1,38 @@
 # devops-platform-lab
 
-A hands-on home lab where I close the gaps between what I do day to day as a DevOps engineer and what platform / SRE roles ask for.
+A hands-on playground for building and operating a Kubernetes **platform** from an empty cluster up: networking, ingress, certificates, storage, access control, GitOps, secrets, observability and day-2 operations.
 
-I already work comfortably at the **application layer**: Helm charts, GitOps deployments with ArgoCD, Terraform, Jenkins pipelines, autoscaling and HA tuning, and observability with Prometheus, Grafana, Loki, Tempo and the ELK stack. This lab is about the layers **underneath** that: the Linux hosts, the network, the CI/CD platform, secrets, disaster recovery, and the Kubernetes platform itself, built from empty VMs.
+## How lessons work
 
-Every module follows the same loop:
+Every lesson follows the same loop:
 
-1. **Build it** by hand first, so I understand each moving part.
-2. **Break it** on purpose and debug it with real tools.
-3. **Automate it** (Ansible / pipelines) so it is repeatable.
-4. **Write it down**: what I did, what broke, how I fixed it.
+1. **Briefing:** what the component is, why it exists, how to think about it.
+2. **Guided:** build it step by step.
+3. **Case:** a ticket-style problem to solve independently (hints are folded away).
+4. **Review:** questions to check understanding.
 
-## Skill matrix
+## Setup
 
-The full matrix with target requirements is in [docs/skill-matrix.md](docs/skill-matrix.md).
+Everything runs locally with [kind](https://kind.sigs.k8s.io/) (Kubernetes in containers) on Podman, so the host stays clean: `kind delete cluster` removes everything. See [lessons/00-setup](lessons/00-setup/).
 
-| Area | Starting point | Module |
-|---|---|---|
-| RHEL administration (SELinux, firewalld, dnf, systemd) | ❌ New | [01](modules/01-rhel-foundations/) |
-| Networking (subnets, routing, DNS, TLS, load balancing) | ❌ New | [02](modules/02-networking/) |
-| Ansible (roles, Vault, rolling / canary deploys) | 🟡 Operational use | [03](modules/03-ansible/) |
-| Azure DevOps / Azure Pipelines | ❌ New (strong Jenkins background) | [04](modules/04-azure-devops/) |
-| Secrets management and secure delivery | ❌ New | [05](modules/05-secrets-secure-delivery/) |
-| Disaster recovery (failover, RTO / RPO, runbooks) | 🟡 Took part in drills | [06](modules/06-disaster-recovery/) |
-| Kubernetes platform (kubeadm, CNI, ingress, RBAC, upgrades, etcd) | 🟡 Application layer only | [07](modules/07-kubernetes-platform/) |
+The last phase moves to real VMs for what kind cannot simulate (node provisioning with kubeadm).
 
-## Lab topology
+## Roadmap
 
-Everything runs on a single Linux workstation with KVM / libvirt, on an isolated network:
+**Phase 1: Cluster foundations**
+- [ ] [00 · Setup](lessons/00-setup/)
+- [ ] [01 · Anatomy of a cluster](lessons/01-cluster-anatomy/)
+- [ ] [02 · Pod networking with a CNI (Cilium)](lessons/02-cni/)
+- [ ] [03 · Ingress and TLS (ingress-nginx, cert-manager)](lessons/03-ingress-tls/)
+- [ ] [04 · Storage](lessons/04-storage/)
 
-```
-                 host (Fedora-based, libvirt)
-                            │
-              labnet 192.168.100.0/24 (NAT)
-       ┌────────────────────┼────────────────────┐
-  lab-cp1 .11          lab-w1 .12           lab-w2 .13
-  Rocky Linux 9        Rocky Linux 9        Rocky Linux 9
-```
+**Phase 2: Running it as a platform**
+- [ ] [05 · Multi-tenancy and RBAC](lessons/05-rbac/)
+- [ ] [06 · NetworkPolicy](lessons/06-networkpolicy/)
+- [ ] [07 · GitOps platform with ArgoCD](lessons/07-gitops/)
+- [ ] [08 · Secrets management](lessons/08-secrets/)
+- [ ] [09 · Cluster observability](lessons/09-observability/)
+- [ ] [10 · Day-2: etcd backup and restore, certificates](lessons/10-day2/)
 
-Rocky Linux is a binary-compatible rebuild of RHEL, so what I practise here carries over to RHEL directly. SELinux stays **enforcing** throughout.
-
-To create the VMs, see [lab/README.md](lab/README.md).
-
-## Repository layout
-
-```
-lab/        scripts that create and destroy the VMs
-docs/       skill matrix and cross-module notes
-modules/    one folder per module: goals, exercises, notes, code
-```
-
-## Progress
-
-- [ ] 01 RHEL foundations
-- [ ] 02 Networking
-- [ ] 03 Ansible
-- [ ] 04 Azure DevOps
-- [ ] 05 Secrets and secure delivery
-- [ ] 06 Disaster recovery
-- [ ] 07 Kubernetes platform
+**Phase 3: Real nodes**
+- [ ] [11 · kubeadm on VMs: provisioning, joining, upgrading](lessons/11-kubeadm/)

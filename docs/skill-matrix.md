@@ -1,30 +1,44 @@
 # Skill matrix
 
-Requirements are taken from DevOps / SRE / platform job postings I am targeting. The status shows where I started, before this lab.
+Where I started, before this lab. Requirements come from the platform / SRE / DevOps postings I am targeting.
 
 ✅ comfortable · 🟡 partial · ❌ new
 
-## Already comfortable
+## Kubernetes: what I already do
 
-| Skill | Notes |
+| Skill | Status |
 |---|---|
-| Docker | Multi-arch builds, registries, image vulnerability triage |
-| Prometheus / Grafana | Dashboards, alerting, exporters, Grafana as code (Terraform) |
-| Logging (ELK, Loki, OpenSearch) | Several integrations end to end |
-| Tracing / profiling | Tempo, Pyroscope, OpenTelemetry Java agent |
-| Bash / Python | Day-to-day automation |
-| CI/CD with Jenkins | Parametric, centralised deployment pipelines |
-| Kubernetes application layer | Helm charts, ArgoCD (apps via Terraform), HPA, PDB, resources, kubectl debugging |
-| Production incidents and RCA | Incident handling and written root-cause analyses |
+| Writing and maintaining Helm charts | ✅ |
+| GitOps deployments with ArgoCD; Applications managed via Terraform | ✅ |
+| HPA, PDB, resource requests / limits, anti-affinity | ✅ |
+| Debugging workloads with kubectl and helm | ✅ |
+| CI/CD pipelines that build and ship images | ✅ |
+| Wiring logs and traces into workloads | ✅ |
 
-## Gaps this lab closes
+## Kubernetes: the platform layer (focus of this lab)
 
-| Requirement | Status | What is missing | Module |
-|---|---|---|---|
-| Strong Linux administration, RHEL-based | ❌ | SELinux, firewalld, dnf, RHEL conventions | 01 |
-| Networking and infrastructure knowledge | ❌ | Subnets, routing, DNS, TLS, load balancers, packet-level debugging | 02 |
-| Ansible | 🟡 | Roles, inventories, Vault, idempotency, rolling / canary deploys with `serial` | 03 |
-| Azure DevOps, Azure Pipelines | ❌ | YAML multi-stage pipelines, environments and approvals, agents, service connections | 04 |
-| Secure software delivery | 🟡 | Secrets management, scanning gates, SBOM, image signing | 05 |
-| Disaster recovery readiness | 🟡 | Designing and running failover myself, RTO / RPO measurement, runbooks | 06 |
-| Kubernetes platform | 🟡 | Cluster provisioning, CNI, ingress, RBAC, storage, upgrades, etcd backup, node troubleshooting | 07 |
+| Skill | Status | Lesson |
+|---|---|---|
+| How a cluster is put together (control plane, kubelet, etcd) | ❌ | 01 |
+| Installing and understanding a CNI | ❌ | 02 |
+| Installing ingress controllers, cert-manager | ❌ | 03 |
+| Storage: CSI, StorageClass, PV lifecycle | ❌ | 04 |
+| Creating namespaces, RBAC, kubeconfigs for teams | ❌ | 05 |
+| NetworkPolicy | ❌ | 06 |
+| Installing and running ArgoCD as a platform service | 🟡 | 07 |
+| Secrets management (external-secrets, Vault) | ❌ | 08 |
+| Monitoring the cluster itself | 🟡 | 09 |
+| etcd backup / restore, certificate rotation | ❌ | 10 |
+| Node provisioning, kubeadm, cluster upgrades | ❌ | 11 |
+
+## Other gaps (later)
+
+Seen in some postings; not the current focus.
+
+| Skill | Status |
+|---|---|
+| RHEL administration (SELinux, firewalld) | ❌ |
+| Networking fundamentals beyond Kubernetes | ❌ |
+| Azure DevOps / Azure Pipelines | ❌ |
+| Ansible beyond operational scripts (roles, Vault) | 🟡 |
+| Disaster recovery design and runbooks | 🟡 |

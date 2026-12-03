@@ -1,26 +1,22 @@
-# VM images and generated cloud-init files
-*.qcow2
-*.iso
-*.img
-lab/.generated/
-
-# Secrets: never commit these
-.vault_pass*
+# Never commit credentials
+*.kubeconfig
+kubeconfig*
 *.pem
 *.key
-*.kubeconfig
-kubeconfig
+*.crt
 .env
 *.tfvars
 !*.example.tfvars
+
+# Backups and dumps created during lessons
+*.db
+snapshot*.db
+backups/
 
 # Terraform
 .terraform/
 *.tfstate
 *.tfstate.*
-
-# Ansible
-*.retry
 
 # Editors
 .idea/
